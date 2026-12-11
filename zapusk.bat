@@ -12,16 +12,17 @@ echo === Инициализация базы данных SQLite ===
 node initdb.js
 cd ..
 
-echo === Проверка зависимостей Frontend ===
+echo === Проверка зависимостей и сборка Frontend (npm run build) ===
 cd front
 if not exist "node_modules" (
     call npm install
 )
+call npm run build
 cd ..
 
 echo === Запуск Backend (http://localhost:8000) и Frontend (http://localhost:5173) ===
-start "ToDo Backend" cmd /k "cd /d "%~dp0back" && npm start"
-start "ToDo Frontend" cmd /k "cd /d "%~dp0front" && npm run dev"
+start "ToDo Backend" /d "%~dp0back" cmd /k npm start
+start "ToDo Frontend" /d "%~dp0front" cmd /k npm run dev
 
 timeout /t 2 /nobreak >nul
-start http://localhost:5173
+start http://localhost:8000

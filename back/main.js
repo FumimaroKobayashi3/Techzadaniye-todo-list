@@ -127,6 +127,15 @@ if (fs.existsSync(frontendDist)) {
     })
 }
 
+// Обработка ошибок сервера в формате JSON
+app.use((err, req, res, next) => {
+    console.error("Ошибка сервера:", err.message)
+    res.status(500).json({
+        status: "error",
+        message: "Внутренняя ошибка сервера: " + err.message
+    })
+})
+
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Сервер запущен на http://localhost:${PORT}`)
 })

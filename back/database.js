@@ -1,7 +1,13 @@
+const fs = require("fs")
+const path = require("path")
 const { DatabaseSync } = require("node:sqlite")
 const { DB_PATH } = require("./initdb.js")
 
 function openConnection() {
+    const dbDir = path.dirname(DB_PATH)
+    if (!fs.existsSync(dbDir)) {
+        fs.mkdirSync(dbDir, { recursive: true })
+    }
     const connection = new DatabaseSync(DB_PATH)
     connection.exec("PRAGMA journal_mode = WAL;")
     return connection

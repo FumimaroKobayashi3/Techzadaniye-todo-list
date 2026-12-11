@@ -13,11 +13,12 @@ echo "=== Инициализация базы данных SQLite ==="
 node initdb.js
 cd ..
 
-echo "=== Проверка зависимостей Frontend ==="
+echo "=== Проверка зависимостей и сборка Frontend (npm run build) ==="
 cd front
 if [ ! -d "node_modules" ]; then
     npm install
 fi
+npm run build
 cd ..
 
 echo "=== Запуск Backend (http://localhost:8000) и Frontend (http://localhost:5173) ==="
