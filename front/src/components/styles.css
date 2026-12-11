@@ -1,0 +1,467 @@
+.app-container {
+  min-height: 100vh;
+  background-color: #f4f6f9;
+  color: #1e293b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  padding: 24px 32px;
+}
+
+/* Шапка приложения */
+.app-header {
+  max-width: 1120px;
+  margin: 0 auto 20px auto;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.app-header h2 {
+  margin: 0 0 4px 0;
+  font-size: 22px;
+  color: #0f172a;
+}
+
+.header-caption {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Основная сетка */
+.app-layout {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Боковая панель навигации */
+.sidebar-dock {
+  width: 230px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  flex-shrink: 0;
+}
+
+.sidebar-dock h4 {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-button {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.nav-button:hover {
+  background-color: #f1f5f9;
+}
+
+.nav-button.active-nav {
+  background-color: #eff6ff;
+  color: #2563eb;
+  border-color: #bfdbfe;
+  font-weight: 600;
+}
+
+/* Основная карточка контента */
+.panel-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.panel-card h3 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+  color: #0f172a;
+}
+
+.panel-subtitle {
+  margin: -8px 0 20px 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.panel-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel-header-row h3 {
+  margin: 0;
+}
+
+.panel-footer {
+  margin-top: 18px;
+}
+
+/* Форма добавления задачи */
+.task-create-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.task-input {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  color: #0f172a;
+  background-color: #ffffff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.task-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.priority-select {
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #334155;
+  cursor: pointer;
+}
+
+.form-error {
+  margin: -6px 0 14px 0;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+/* Кнопки */
+button {
+  font-family: inherit;
+}
+
+.primary-button {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+.primary-button:hover {
+  background-color: #1d4ed8;
+}
+
+.secondary-button {
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: #f8fafc;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.secondary-button:hover {
+  background-color: #e2e8f0;
+}
+
+.complete-button {
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.complete-button:hover {
+  background-color: #dcfce7;
+}
+
+.danger-button {
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.danger-button:hover {
+  background-color: #fee2e2;
+}
+
+/* Панель фильтров */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.filter-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  margin-right: 4px;
+}
+
+.filter-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-btn:hover {
+  background-color: #f1f5f9;
+}
+
+.filter-btn.active-filter {
+  background-color: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+
+/* Таблица задач */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tasks-table th,
+.tasks-table td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.tasks-table th {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  background-color: #f8fafc;
+}
+
+.checkbox-cell {
+  width: 56px;
+  text-align: center !important;
+}
+
+.task-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.task-row-completed {
+  background-color: #fafafa;
+}
+
+.task-title {
+  font-weight: 500;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.task-title-done {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.date-cell {
+  color: #64748b;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.actions-cell button + button {
+  margin-left: 8px;
+}
+
+.empty-cell {
+  text-align: center !important;
+  padding: 28px 12px !important;
+  color: #94a3b8;
+}
+
+/* Бейджи приоритета */
+.priority-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.priority-low {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.priority-normal {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.priority-high {
+  background-color: #fff7ed;
+  color: #c2410c;
+}
+
+/* Дашборд статистики */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px;
+  background-color: #f8fafc;
+}
+
+.stat-card h4 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.stat-number {
+  margin: 0 0 12px 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.stat-success {
+  color: #15803d;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 12px;
+  accent-color: #2563eb;
+}
+
+.server-status-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  font-size: 14px;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 14px;
+  }
+
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar-dock {
+    width: 100%;
+  }
+
+  .sidebar-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .nav-button {
+    width: auto;
+    flex: 1;
+    text-align: center;
+  }
+
+  .task-create-form {
+    flex-direction: column;
+  }
+
+  .server-status-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "todo-back",
+  "version": "1.0.0",
+  "description": "Backend for To-Do List (Express + SQLite)",
+  "main": "main.js",
+  "scripts": {
+    "initdb": "node initdb.js",
+    "start": "node main.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}

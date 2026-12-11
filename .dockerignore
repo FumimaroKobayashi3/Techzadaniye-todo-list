@@ -1,0 +1,9 @@
+node_modules
+front/node_modules
+back/node_modules
+front/dist
+back/data
+*.db
+*.db-wal
+*.db-shm
+.git
