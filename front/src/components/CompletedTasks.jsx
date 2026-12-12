@@ -18,11 +18,6 @@ export default function CompletedTasks({ SetScreen }) {
         loadCompleted()
     }, [])
 
-    function restoreTask(taskId) {
-        fetch(`/api/tasks/toggle/${taskId}`, { method: "POST" })
-            .then(() => loadCompleted())
-    }
-
     function deleteTask(taskId) {
         fetch(`/api/tasks/${taskId}`, { method: "DELETE" })
             .then(() => loadCompleted())
@@ -58,13 +53,6 @@ export default function CompletedTasks({ SetScreen }) {
                 <td>{task.Priority}</td>
                 <td className="date-cell">{task.CreatedAt}</td>
                 <td className="actions-cell">
-                    <button
-                        type="button"
-                        className="secondary-button"
-                        onClick={() => restoreTask(task.TaskID)}
-                    >
-                        Вернуть в работу
-                    </button>
                     <button
                         type="button"
                         className="danger-button"

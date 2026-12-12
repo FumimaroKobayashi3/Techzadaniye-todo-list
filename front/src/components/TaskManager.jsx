@@ -53,8 +53,8 @@ export default function TaskManager() {
             .catch(() => setStatusMessage("Сервер недоступен"))
     }
 
-    function toggleTask(taskId) {
-        fetch(`/api/tasks/toggle/${taskId}`, {
+    function completeTask(taskId) {
+        fetch(`/api/tasks/complete/${taskId}`, {
             method: "POST"
         })
             .then(() => loadTasks())
@@ -108,6 +108,19 @@ export default function TaskManager() {
                 priorityClass = "priority-badge priority-low"
             }
 
+            let completeActionElement = null
+            if (!isDone) {
+                completeActionElement = (
+                    <button
+                        type="button"
+                        className="complete-button"
+                        onClick={() => completeTask(task.TaskID)}
+                    >
+                        Выполнено
+                    </button>
+                )
+            }
+
             return (
                 <tr key={task.TaskID} className={isDone ? "task-row-completed" : ""}>
                     <td className="checkbox-cell">
@@ -115,7 +128,8 @@ export default function TaskManager() {
                             type="checkbox"
                             className="task-checkbox"
                             checked={isDone}
-                            onChange={() => toggleTask(task.TaskID)}
+                            disabled={isDone}
+                            onChange={() => completeTask(task.TaskID)}
                             aria-label={`Отметить задачу ${task.Title}`}
                         />
                     </td>
@@ -129,13 +143,7 @@ export default function TaskManager() {
                     </td>
                     <td className="date-cell">{task.CreatedAt}</td>
                     <td className="actions-cell">
-                        <button
-                            type="button"
-                            className={isDone ? "secondary-button" : "complete-button"}
-                            onClick={() => toggleTask(task.TaskID)}
-                        >
-                            {isDone ? "Вернуть" : "Выполнено"}
-                        </button>
+                        {completeActionElement}
                         <button
                             type="button"
                             className="danger-button"

@@ -33,29 +33,12 @@ export default function Dashboard({ SetScreen }) {
         checkServer()
     }, [])
 
-    let progressPercent = "0"
-    if (stats.total_tasks > 0) {
-        progressPercent = ((stats.completed_tasks / stats.total_tasks) * 100).toFixed(0)
-    }
-
-    const progressMax = stats.total_tasks > 0 ? stats.total_tasks : 1
-
     return (
         <div className="panel-card">
-            <h3>Сводка и прогресс</h3>
-            <p className="panel-subtitle">Общая статистика выполнения задач в базе SQLite</p>
+            <h3>Сводка</h3>
+            <p className="panel-subtitle">Общая статистика задач в базе SQLite</p>
 
             <div className="dashboard-grid">
-                <div className="stat-card">
-                    <h4>Прогресс выполнения</h4>
-                    <p className="stat-number">{progressPercent}%</p>
-                    <progress
-                        value={stats.completed_tasks}
-                        max={progressMax}
-                        className="progress-bar-container"
-                    />
-                </div>
-
                 <div className="stat-card">
                     <h4>Активных задач</h4>
                     <p className="stat-number">{stats.active_tasks} шт.</p>

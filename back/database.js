@@ -73,23 +73,22 @@ function createTask(title, priority = "Обычный") {
     }
 }
 
-// Переключить статус выполнения задачи (0 <-> 1)
-function toggleTaskStatus(taskId) {
+// Отметить задачу как выполненную
+function completeTask(taskId) {
     const connection = openConnection()
     try {
         const currentStmt = connection.prepare(
-            "SELECT IsCompleted FROM TASKSDB WHERE TaskID = ?"
+            "SELECT TaskID FROM TASKSDB WHERE TaskID = ?"
         )
         const currentRow = currentStmt.get(taskId)
         if (!currentRow) {
             return null
         }
 
-        const nextState = currentRow.IsCompleted === 1 ? 0 : 1
         const updateStmt = connection.prepare(
-            "UPDATE TASKSDB SET IsCompleted = ? WHERE TaskID = ?"
+            "UPDATE TASKSDB SET IsCompleted = 1 WHERE TaskID = ?"
         )
-        updateStmt.run(nextState, taskId)
+        updateStmt.run(taskId)
 
         const selectStmt = connection.prepare(
             "SELECT TaskID, Title, Priority, IsCompleted, CreatedAt FROM TASKSDB WHERE TaskID = ?"
@@ -146,7 +145,7 @@ module.exports = {
     getAllTasks,
     getCompletedTasks,
     createTask,
-    toggleTaskStatus,
+    completeTask,
     deleteTask,
     clearCompletedTasks,
     getTaskStats

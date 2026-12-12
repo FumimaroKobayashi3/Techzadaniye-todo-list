@@ -67,14 +67,14 @@ app.post("/api/tasks", (req, res) => {
     })
 })
 
-// Отметить задачу как выполненную / вернуть в активные
-app.post("/api/tasks/toggle/:id", (req, res) => {
+// Отметить задачу как выполненную
+app.post("/api/tasks/complete/:id", (req, res) => {
     const taskId = Number(req.params.id)
     if (!Number.isInteger(taskId)) {
         return res.status(400).json({ status: "error", message: "Некорректный ID задачи" })
     }
 
-    const updated = database.toggleTaskStatus(taskId)
+    const updated = database.completeTask(taskId)
     if (!updated) {
         return res.status(404).json({ status: "error", message: "Задача не найдена" })
     }
